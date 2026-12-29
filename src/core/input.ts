@@ -1,7 +1,7 @@
 const pressed = new Set<string>()
 
 window.addEventListener('keydown', (event) => {
-  if (event.code.startsWith('Arrow')) event.preventDefault()
+  if (event.code.startsWith('Arrow') || event.code === 'Space') event.preventDefault()
   pressed.add(event.code)
 })
 window.addEventListener('keyup', (event) => pressed.delete(event.code))
