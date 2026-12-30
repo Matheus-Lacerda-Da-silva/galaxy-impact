@@ -3,7 +3,7 @@ import { isDown } from '../core/input'
 import { images, isReady } from '../core/assets'
 
 const SPEED = 320 
-const SPRITE_WIDTH = 72
+const SPRITE_WIDTH = 96
 const HALF_W = 32
 const HALF_H = 36
 
@@ -31,7 +31,6 @@ export function drawPlayer(ctx: CanvasRenderingContext2D) {
   const image = images.player
   if (!isReady(image)) return
 
-  // mantém a proporção original da imagem
   const height = SPRITE_WIDTH * (image.naturalHeight / image.naturalWidth)
   ctx.drawImage(image, player.x - SPRITE_WIDTH / 2, player.y - height / 2, SPRITE_WIDTH, height)
 }

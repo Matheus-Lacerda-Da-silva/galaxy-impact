@@ -7,9 +7,11 @@ function loadImage(file: string) {
 export const images = {
   player: loadImage('nave.png'),
   background: loadImage('fundo.png'),
+  enemyPurple: loadImage('inimigo-roxo.png'),
+  enemyBlue: loadImage('inimigo-azul.png'),
 }
 
-// true quando a imagem terminou de carregar sem erro
 export function isReady(image: HTMLImageElement) {
   return image.complete && image.naturalWidth > 0
 }
+
