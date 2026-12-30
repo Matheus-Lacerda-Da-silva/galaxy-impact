@@ -1,13 +1,30 @@
-import { drawPlayer, updatePlayer } from '../entities/player'
-import { drawHud } from '../ui/hud'
-import { drawStars, updateStars } from '../world/stars'
-import { drawBullets, updateBullets } from '../entities/bullet'
-import { drawBackground } from '../world/background'
-import { drawEnemies, updateEnemies } from '../entities/enemy'
+import { bullets, drawBullets, updateBullets } from '../entities/bullet'
+import { drawEnemies, resetEnemies, updateEnemies } from '../entities/enemy'
+import { drawPlayer, player, updatePlayer } from '../entities/player'
 import { checkCollisions } from '../systems/collision'
+import { resetState, state } from '../systems/state'
+import { drawHud } from '../ui/hud'
+import { drawBackground } from '../world/background'
+import { drawStars, updateStars } from '../world/stars'
+import { isDown } from './input'
+
+function restart() {
+  resetState()
+  resetEnemies()
+  bullets.length = 0
+  player.x = 240
+  player.y = 640
+}
 
 function update(dt: number) {
   updateStars(dt)
+
+  if (state.gameOver) {
+    if (isDown('Enter')) restart()
+    return
+  }
+
+  state.invulnerable = Math.max(0, state.invulnerable - dt)
   updatePlayer(dt)
   updateBullets(dt)
   updateEnemies(dt)
@@ -19,7 +36,10 @@ function draw(ctx: CanvasRenderingContext2D) {
   drawStars(ctx)
   drawEnemies(ctx)
   drawBullets(ctx)
-  drawPlayer(ctx)
+
+  const hidden = Math.floor(state.invulnerable * 10) % 2 === 1
+  if (!state.gameOver && !hidden) drawPlayer(ctx)
+
   drawHud(ctx)
 }
 
@@ -35,5 +55,5 @@ export function startGame(ctx: CanvasRenderingContext2D) {
     requestAnimationFrame(loop)
   }
 
-  requestAnimationFrame(loop)
+requestAnimationFrame(loop)
 }
