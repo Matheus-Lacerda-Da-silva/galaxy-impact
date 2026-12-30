@@ -1,8 +1,8 @@
 import { drawPlayer, updatePlayer } from '../entities/player'
 import { drawHud } from '../ui/hud'
 import { drawStars, updateStars } from '../world/stars'
-import { HEIGHT, WIDTH } from './config'
 import { drawBullets, updateBullets } from '../entities/bullet'
+import { drawBackground } from '../world/background'
 
 function update(dt: number) {
   updateStars(dt)
@@ -11,8 +11,7 @@ function update(dt: number) {
 }
 
 function draw(ctx: CanvasRenderingContext2D) {
-  ctx.fillStyle = '#080a24'
-  ctx.fillRect(0, 0, WIDTH, HEIGHT)
+  drawBackground(ctx)
   drawStars(ctx)
   drawBullets(ctx)
   drawPlayer(ctx)
