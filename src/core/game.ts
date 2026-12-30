@@ -7,10 +7,13 @@ import { drawHud } from '../ui/hud'
 import { drawBackground } from '../world/background'
 import { drawStars, updateStars } from '../world/stars'
 import { isDown } from './input'
+import { drawBoss, resetBoss, updateBoss } from '../entities/boss'
+import { updateWaves } from '../systems/waves'
 
 function restart() {
   resetState()
   resetEnemies()
+  resetBoss()
   bullets.length = 0
   player.x = 240
   player.y = 640
@@ -19,7 +22,7 @@ function restart() {
 function update(dt: number) {
   updateStars(dt)
 
-  if (state.gameOver) {
+  if (state.gameOver || state.victory) {
     if (isDown('Enter')) restart()
     return
   }
@@ -27,7 +30,9 @@ function update(dt: number) {
   state.invulnerable = Math.max(0, state.invulnerable - dt)
   updatePlayer(dt)
   updateBullets(dt)
+  updateWaves()
   updateEnemies(dt)
+  updateBoss(dt)
   checkCollisions()
 }
 
@@ -36,7 +41,8 @@ function draw(ctx: CanvasRenderingContext2D) {
   drawStars(ctx)
   drawEnemies(ctx)
   drawBullets(ctx)
-
+  drawBoss(ctx)
+  
   const hidden = Math.floor(state.invulnerable * 10) % 2 === 1
   if (!state.gameOver && !hidden) drawPlayer(ctx)
 
@@ -55,5 +61,5 @@ export function startGame(ctx: CanvasRenderingContext2D) {
     requestAnimationFrame(loop)
   }
 
-requestAnimationFrame(loop)
+  requestAnimationFrame(loop)
 }

@@ -57,7 +57,6 @@ function randomReadyEnemy() {
 }
 
 export function updateEnemies(dt: number) {
-  if (enemies.length === 0) spawnWave()
   time += dt
 
   for (const enemy of enemies) {

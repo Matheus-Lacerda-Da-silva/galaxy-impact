@@ -9,6 +9,7 @@ export const images = {
   background: loadImage('fundo.png'),
   enemyPurple: loadImage('inimigo-roxo.png'),
   enemyBlue: loadImage('inimigo-azul.png'),
+  boss: loadImage('chefe.png'),
 }
 
 export function isReady(image: HTMLImageElement) {
